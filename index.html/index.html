@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Dream Crafted — minimal storefront for handmade fuzzy wire flowers, garlands, and gifts in Quezon City, with print items coming soon."
+  >
+  <meta name="theme-color" content="#fbfbfd">
+  <title>Dream Crafted | Prints &amp; Gifts</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dream Crafted">
+  <meta property="og:title" content="Dream Crafted | Prints &amp; Gifts">
+  <meta property="og:description" content="Minimalist handmade fuzzy wire flowers, garlands, and gifts in Quezon City — fully arranged and ready to message us about.">
+  <meta property="og:image" content="image/og/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dream Crafted | Prints &amp; Gifts">
+  <meta name="twitter:description" content="Minimalist handmade fuzzy wire flowers, garlands, and gifts in Quezon City.">
+  <meta name="twitter:image" content="image/og/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="index.html" aria-label="Dream Crafted homepage">
+        <span class="brand-mark" id="brandMark">DC</span>
+        <span class="brand-copy">
+          <strong data-business-name>Dream Crafted</strong>
+          <small data-tagline>PRINTS &amp; GIFTS</small>
+        </span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNavigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-navigation" id="mainNavigation" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#catalog">Products</a>
+        <a href="bazaars.html">Journal</a>
+        <a href="#contact">Contact</a>
+
+        <button
+          class="button button-primary order-list-button"
+          id="openBag"
+          type="button"
+        >
+          Order List
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero-section" id="home">
+      <div class="container">
+
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <span class="hero-pill" data-business-location>Batasan Hills, Quezon City</span>
+            <h1>
+              Handmade gifts, <span>crafted with care.</span>
+            </h1>
+            <p class="hero-description">
+              Fuzzy wire flower bouquets, graduation garlands, and accessories — each piece made to order, with optional add-ons, just for you.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="button button-primary">Explore products</a>
+              <a href="bazaars.html" class="button button-outline">Read the journal</a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item gallery-item-wide">
+            <img
+              src="image/gallery/showcase-1.jpg"
+              alt="Dream Crafted booth table during the school booth fair"
+              onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+            >
+            <div class="gallery-placeholder" hidden>
+              <span>✿</span>
+              <small>Check <code>image/gallery/showcase-1.jpg</code></small>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="image/gallery/showcase-2.jpg"
+              alt="Close-up of a fuzzy wire flower bouquet"
+              onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+            >
+            <div class="gallery-placeholder" hidden>
+              <span>❀</span>
+              <small>Check <code>image/gallery/showcase-2.jpg</code></small>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="image/gallery/showcase-3.jpg"
+              alt="Dream Crafted graduation garlands on display"
+              onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+            >
+            <div class="gallery-placeholder" hidden>
+              <span>❖</span>
+              <small>Check <code>image/gallery/showcase-3.jpg</code></small>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="image/gallery/showcase-4.jpg"
+              alt="Packaged gift ready for pickup"
+              onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+            >
+            <div class="gallery-placeholder" hidden>
+              <span>✦</span>
+              <small>Check <code>image/gallery/showcase-4.jpg</code></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-strip">
+          <div class="strip-card">
+            <span class="strip-label">Fulfilment</span>
+            <strong data-fulfilment>Local pickup or rider dispatch</strong>
+          </div>
+          <div class="strip-card">
+            <span class="strip-label">Lead time</span>
+            <strong data-lead-time>2–5 days for standard pieces, 1–2 weeks for bulk batches</strong>
+          </div>
+          <div class="strip-card">
+            <span class="strip-label">Print services</span>
+            <strong>DTF &amp; tote prints</strong>
+            <span class="status-chip">Coming soon</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PRODUCT GRID -->
+    <section class="catalog-section section-padding" id="catalog">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Popular products</h2>
+          <p class="section-description">
+            Pick a variant and optional add-ons, then add items to your Order List.
+          </p>
+        </div>
+
+        <div class="category-filters" id="categoryFilters" role="group" aria-label="Filter items by category">
+          <button
+            class="filter-button active"
+            type="button"
+            data-category="all"
+            aria-pressed="true"
+          >
+            All Products
+          </button>
+
+          <button
+            class="filter-button"
+            type="button"
+            data-category="crafts"
+            aria-pressed="false"
+          >
+            Fuzzy Wire &amp; Crafts
+          </button>
+
+          <button
+            class="filter-button"
+            type="button"
+            data-category="printing"
+            aria-pressed="false"
+          >
+            Printing (Coming Soon)
+          </button>
+        </div>
+
+        <div
+          class="product-grid"
+          id="productGrid"
+          aria-live="polite"
+        >
+          <p class="loading-message">Loading products...</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonial-section section-padding" id="testimonials">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>What customers say</h2>
+          <p class="section-description">
+            A few notes from past orders. <em>(Sample quotes — replace with your own real customer messages.)</em>
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">&ldquo;Super ganda ng bouquet, sulit na sulit! Mabilis pa ang reply sa Messenger.&rdquo;</p>
+            <p class="testimonial-name">— Maya R.</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-quote">&ldquo;Ordered graduation garlands for the whole batch, maayos at in time pa dumating.&rdquo;</p>
+            <p class="testimonial-name">— Jun P.</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-quote">&ldquo;Solid pasalubong choice, ang gaganda ng packaging pa.&rdquo;</p>
+            <p class="testimonial-name">— Ella S.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="faq-section section-padding" id="faq">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Frequently asked questions</h2>
+          <p class="section-description">
+            Can't find your answer here? Message us and we'll reply directly.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What payment methods do you accept?</summary>
+            <p>We currently accept cash on pickup/delivery and GCash. Payment details are confirmed with you directly in Messenger once your order is finalized.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you deliver, or is it pickup only?</summary>
+            <p>Both — local pickup in Batasan Hills, Quezon City, or rider dispatch (Lalamove/Grab) at the customer's expense for other areas.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How far in advance should I order?</summary>
+            <p>2–5 days for standard pieces, and 1–2 weeks for bulk batches (e.g., graduation garlands for a whole batch). Rush orders may be possible — just ask.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I customize colors or add-ons?</summary>
+            <p>Yes — most pieces can be customized in color and add-ons. Pick your base item, then message us your preferred colors or combinations.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer refunds or exchanges?</summary>
+            <p>Since every piece is made to order, we don't offer refunds once production starts, but we're happy to fix any quality issues — just reach out.</p>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact-section section-padding" id="contact">
+      <div class="container contact-grid">
+
+        <div class="contact-info">
+          <h2>Need a custom order?</h2>
+          <p>
+            Reach out for custom colors, event bundles, pickup schedules, or lead-time questions.
+          </p>
+
+          <dl class="info-list">
+            <div>
+              <dt>Location</dt>
+              <dd data-business-location>Batasan Hills, Quezon City</dd>
+            </div>
+            <div>
+              <dt>Fulfilment</dt>
+              <dd data-fulfilment>Local pickup or rider dispatch</dd>
+            </div>
+            <div>
+              <dt>Lead time</dt>
+              <dd data-lead-time>2–5 days for standard pieces, 1–2 weeks for bulk batches</dd>
+            </div>
+          </dl>
+
+          <div class="channel-list" id="socialLinks" aria-label="Social media channels"></div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Send an inquiry</h3>
+
+          <form id="inquiryForm">
+            <div class="form-field">
+              <label for="customerName">Your name</label>
+              <input
+                type="text"
+                id="customerName"
+                name="name"
+                placeholder="Your name"
+                maxlength="80"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="customerDate">Target date (optional)</label>
+              <input
+                type="text"
+                id="customerDate"
+                name="date"
+                placeholder="e.g., Dec 18 or next week"
+                maxlength="80"
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="customerMessage">Details</label>
+              <textarea
+                id="customerMessage"
+                name="message"
+                rows="4"
+                maxlength="1500"
+                placeholder="Tell us what you need, colors, add-ons, or quantities..."
+                required
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="button button-primary button-full"
+            >
+              Send via Messenger
+            </button>
+
+            <p class="form-note">
+              Copies your message and opens Messenger.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-business-name>Dream Crafted</strong>
+        <span data-tagline>PRINTS &amp; GIFTS</span>
+      </div>
+      <p>
+        © <span id="currentYear"></span> <span data-business-name>Dream Crafted</span>, <span data-business-location>Batasan Hills, Quezon City</span>
+      </p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+
+  <!-- ORDER DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <aside
+    class="order-drawer"
+    id="bagDrawer"
+    aria-label="Order list"
+    aria-hidden="true"
+    inert
+  >
+    <div class="drawer-header">
+      <h2>Order List</h2>
+      <button
+        class="icon-button"
+        id="closeBag"
+        type="button"
+        aria-label="Close order list"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      <div class="bag-items" id="bagItems">
+        <p class="empty-bag">Your order list is empty.</p>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="bag-total-row">
+        <span>Estimated subtotal</span>
+        <strong id="bagTotal">₱0.00</strong>
+      </div>
+      <p class="bag-disclaimer" id="bagDisclaimer">
+        Final pricing and delivery rates are confirmed in Messenger.
+      </p>
+      <button
+        class="button button-primary button-full"
+        id="sendOrder"
+        type="button"
+      >
+        Send order via Messenger
+      </button>
+      <button
+        class="button button-outline button-full"
+        id="downloadOrderImage"
+        type="button"
+      >
+        Download order summary (image)
+      </button>
+      <button
+        class="clear-bag-button"
+        id="clearBag"
+        type="button"
+      >
+        Clear list
+      </button>
+    </div>
+  </aside>
+
+</body>
+</html>
