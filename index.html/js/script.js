@@ -600,6 +600,8 @@ function getOrderSummary() {
       qty,
       priceText,
       addonLabels: selectedAddons.map((a) => a.label),
+      image: product ? cleanText(product.image) : "",
+      icon: product ? cleanText(product.icon, "✿") : "✿",
     };
   });
 
@@ -630,36 +632,58 @@ function buildOrderMessage() {
 /* Renders the current order bag as a receipt-style PNG image and
    triggers a download, so a customer can attach it in Messenger as an
    alternative to the copy-and-paste text flow. */
-/* Loads the brand logo as an image element, resolving to null (instead of
-   rejecting) on any failure so the receipt can always fall back to a
-   text-only header rather than breaking the download entirely. */
-function loadLogoImage(logoPath) {
+/* Loads an image element (brand logo or a product photo), resolving to
+   null (instead of rejecting) on any failure so the receipt can always
+   fall back to a text/icon-only layout rather than breaking the download
+   entirely. */
+function loadImageSafe(path) {
   return new Promise((resolve) => {
-    if (!logoPath) {
+    if (!path) {
       resolve(null);
       return;
     }
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = logoPath;
+    img.src = path;
   });
 }
 
-/* Draws the full receipt onto a fresh canvas. Pass logoImg = null to skip
-   the logo (used both when it failed to load and as a safe retry path if
-   drawing the logo ends up tainting the canvas on some browsers/setups). */
-function drawReceiptCanvas({ businessName, items, subtotal, logoImg }) {
+/* Draws a small rounded-square path, with a fallback for browsers
+   without ctx.roundRect. */
+function roundedRectPath(ctx, x, y, w, h, r) {
+  if (ctx.roundRect) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    return;
+  }
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* Draws the full receipt onto a fresh canvas. Pass logoImg/itemImages as
+   null to skip them (used both when they failed to load and as a safe
+   retry path if drawing them ends up tainting the canvas on some
+   browsers/setups, e.g. a page opened directly as a local file). */
+function drawReceiptCanvas({ businessName, items, subtotal, logoImg, itemImages }) {
   const width = 900;
   const paddingX = 56;
-  const lineHeight = 26;
-  const addonLineHeight = 22;
+  const thumbSize = 52;
+  const thumbGap = 16;
+  const rowMinHeight = 62;
+  const addonLineHeight = 20;
+  const itemGap = 14;
 
   let bodyHeight = 0;
   items.forEach((item) => {
-    bodyHeight += lineHeight;
+    bodyHeight += rowMinHeight;
     if (item.addonLabels.length > 0) bodyHeight += addonLineHeight;
-    bodyHeight += 10;
+    bodyHeight += itemGap;
   });
 
   const headerHeight = 150;
@@ -676,6 +700,7 @@ function drawReceiptCanvas({ businessName, items, subtotal, logoImg }) {
   const ink = "#1d1d1f";
   const muted = "#6e6e73";
   const accent = "#a85470";
+  const accentSoft = "#f6e2e8";
   const line = "#f0dde3";
   const bg = "#fdf8fa";
 
@@ -727,27 +752,54 @@ function drawReceiptCanvas({ businessName, items, subtotal, logoImg }) {
   });
   const dateWidth = ctx.measureText(dateText).width;
   ctx.fillText(dateText, width - paddingX - dateWidth, y);
-  y += 30;
+  y += 26;
 
   items.forEach((item, i) => {
+    const rowTop = y;
+    const thumbImg = itemImages ? itemImages[i] : null;
+
+    roundedRectPath(ctx, paddingX, rowTop, thumbSize, thumbSize, 12);
+    if (thumbImg) {
+      ctx.save();
+      ctx.clip();
+      ctx.drawImage(thumbImg, paddingX, rowTop, thumbSize, thumbSize);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = accentSoft;
+      ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.font = "22px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(item.icon || "✿", paddingX + thumbSize / 2, rowTop + thumbSize / 2 + 8);
+      ctx.textAlign = "left";
+    }
+
+    const textX = paddingX + thumbSize + thumbGap;
+    const labelY = rowTop + 22;
+
     ctx.fillStyle = ink;
     ctx.font = "600 15px Inter, -apple-system, sans-serif";
-    const label = `${i + 1}. ${item.name} (${item.variantLabel}) × ${item.qty}`;
-    ctx.fillText(label, paddingX, y);
+    const label = `${i + 1}. ${item.name}`;
+    ctx.fillText(label, textX, labelY);
 
     ctx.fillStyle = accent;
     ctx.font = "600 15px Inter, -apple-system, sans-serif";
     const priceWidth = ctx.measureText(item.priceText).width;
-    ctx.fillText(item.priceText, width - paddingX - priceWidth, y);
-    y += lineHeight;
+    ctx.fillText(item.priceText, width - paddingX - priceWidth, labelY);
+
+    ctx.fillStyle = muted;
+    ctx.font = "13px Inter, -apple-system, sans-serif";
+    ctx.fillText(`${item.variantLabel} × ${item.qty}`, textX, labelY + 20);
+
+    y = rowTop + rowMinHeight;
 
     if (item.addonLabels.length > 0) {
       ctx.fillStyle = muted;
       ctx.font = "13px Inter, -apple-system, sans-serif";
-      ctx.fillText(`Add-ons: ${item.addonLabels.join(", ")}`, paddingX + 16, y);
+      ctx.fillText(`Add-ons: ${item.addonLabels.join(", ")}`, textX, y);
       y += addonLineHeight;
     }
-    y += 10;
+    y += itemGap;
   });
 
   ctx.strokeStyle = line;
@@ -818,15 +870,20 @@ async function downloadOrderReceipt() {
   }
 
   const logoPath = cleanText(SITE.logo);
-  const logoImg = await loadLogoImage(logoPath);
+  const [logoImg, itemImages] = await Promise.all([
+    loadImageSafe(logoPath),
+    Promise.all(items.map((item) => loadImageSafe(item.image))),
+  ]);
+  const hadAnyImages = Boolean(logoImg) || itemImages.some(Boolean);
 
-  let canvas = drawReceiptCanvas({ businessName, items, subtotal, logoImg });
+  let canvas = drawReceiptCanvas({ businessName, items, subtotal, logoImg, itemImages });
   let blob = await safeCanvasToBlob(canvas);
 
-  if (!blob && logoImg) {
-    // Retry without the logo in case drawing it tainted the canvas
-    // (most common on a page opened directly from the file system).
-    canvas = drawReceiptCanvas({ businessName, items, subtotal, logoImg: null });
+  if (!blob && hadAnyImages) {
+    // Retry with every photo/logo dropped (icon-only layout) in case
+    // drawing one of them tainted the canvas — most common on a page
+    // opened directly from the file system rather than a real server.
+    canvas = drawReceiptCanvas({ businessName, items, subtotal, logoImg: null, itemImages: null });
     blob = await safeCanvasToBlob(canvas);
   }
 
